@@ -33,7 +33,7 @@ function Results({ rounds, onPlayAgain, onQuit }: ResultsProps) {
               <strong>{round.word}</strong>
               <span>
                 {(['cnn', 'mlp'] as const).map((model) => (
-                  <span key={model}>{model.toUpperCase()} {isCorrect(round.predictions?.[model], round.word) ? '✓' : '✕'}</span>
+                  <span key={model}><span className="scribble">{model.toUpperCase()}</span> {isCorrect(round.predictions?.[model], round.word) ? '✓' : '✕'}</span>
                 ))}
               </span>
             </button>

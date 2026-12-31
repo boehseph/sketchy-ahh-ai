@@ -519,3 +519,25 @@ html:has(.detail[open]) {
 .quit-dialog .block-button:focus-visible {
   outline-color: var(--paper);
 }
+
+.scribble {
+  position: relative;
+  isolation: isolate;
+}
+
+.scribble::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -5px -9px;
+  background: var(--yellow);
+  mask: url("./assets/scribble.svg") center / 100% 100% no-repeat;
+}
+
+.result-card .scribble {
+  margin-right: 6px;
+}
+
+.detail-matches h4 {
+  justify-self: center;
+}

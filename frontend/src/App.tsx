@@ -7,9 +7,10 @@ import ModelGuess from './components/ModelGuess'
 import QuitDialog from './components/QuitDialog'
 import Results from './components/Results'
 import ToolButton from './components/ToolButton'
-import { DRAWING_SECONDS, ROUND_OVER_MS } from './constants/game'
+import { DRAWING_SECONDS, ROUND_OVER_MS, SLIDE_MS } from './constants/game'
 import { loadModels, predictDrawing } from './services/prediction'
 import { gameReducer, initialGame, pickWords } from './utils/gameState'
+import { slide } from './utils/slide'
 import { strokesTo28By28, strokesToPath } from './utils/strokeConversion'
 
 function App() {
@@ -48,7 +49,9 @@ function App() {
 
   useEffect(() => {
     if (screen !== 'drawing' || quitting) return
-    const timer = window.setTimeout(() => dispatch({ type: 'tick' }), 1000)
+    // The first second starts once the yellow page is out of the way.
+    const wait = secondsLeft === DRAWING_SECONDS ? 1000 + SLIDE_MS : 1000
+    const timer = window.setTimeout(() => dispatch({ type: 'tick' }), wait)
     return () => window.clearTimeout(timer)
   }, [screen, secondsLeft, quitting])
 
@@ -58,15 +61,15 @@ function App() {
 
   useEffect(() => {
     if (screen !== 'roundOver' || quitting) return
-    const timer = window.setTimeout(() => dispatch({ type: 'next' }), ROUND_OVER_MS)
+    const timer = window.setTimeout(() => slide(() => dispatch({ type: 'next' })), ROUND_OVER_MS)
     return () => window.clearTimeout(timer)
   }, [screen, quitting])
 
-  const startGame = () => dispatch({ type: 'start', words: pickWords() })
+  const startGame = () => slide(() => dispatch({ type: 'start', words: pickWords() }))
 
   const startDrawing = () => {
     latestRequestRef.current += 1
-    dispatch({ type: 'draw' })
+    slide(() => dispatch({ type: 'draw' }))
   }
 
   const clearDrawing = () => {
@@ -75,13 +78,14 @@ function App() {
     dispatch({ type: 'clear' })
   }
 
+  // slide() needs each screen to be its own element, so the two <main> screens below have keys.
   if (screen === 'landing') {
     return <Landing onStart={startGame} />
   }
 
   if (screen === 'card') {
     return (
-      <main className="word-card">
+      <main key="card" className="word-card">
         <p>Drawing {rounds.length + 1}/{words.length}</p>
         <h1>Draw <strong>{word}</strong> in under {DRAWING_SECONDS} seconds</h1>
         <button className="block-button block-button-green" type="button" autoFocus onClick={startDrawing}>Got It!</button>
@@ -90,14 +94,14 @@ function App() {
   }
 
   if (screen === 'results') {
-    return <Results rounds={rounds} onPlayAgain={startGame} onQuit={() => dispatch({ type: 'quit' })} />
+    return <Results rounds={rounds} onPlayAgain={startGame} onQuit={() => slide(() => dispatch({ type: 'quit' }))} />
   }
 
   const canDraw = screen === 'drawing'
   const isLastRound = rounds.length === words.length - 1
 
   return (
-    <main className="drawing-screen">
+    <main key="drawing" className="drawing-screen">
       <header className="top-bar">
         <h1>Draw: {word}</h1>
         <div className="clock" role="timer" aria-label={secondsLeft + ' seconds remaining'}>
@@ -108,7 +112,7 @@ function App() {
             <path d="M9 19 3.5 13.5 13.5 3.5 20.5 10.5 12 19H9ZM8 9l7 7M12 19h9" />
           </ToolButton>
           {!isLastRound && (
-            <ToolButton label="Skip this drawing" disabled={!canDraw} onClick={() => dispatch({ type: 'skip' })}>
+            <ToolButton label="Skip this drawing" disabled={!canDraw} onClick={() => slide(() => dispatch({ type: 'skip' }))}>
               <path d="M3 5.5 11 12 3 18.5ZM12.5 5.5 20.5 12 12.5 18.5Z" />
             </ToolButton>
           )}
