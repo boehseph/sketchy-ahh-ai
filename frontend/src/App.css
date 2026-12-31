@@ -299,7 +299,6 @@ a {
 .guess {
   justify-self: start;
   padding: 10px 16px;
-  border: 2px solid var(--ink);
   background: var(--paper);
 }
 
@@ -455,6 +454,10 @@ html:has(.detail[open]) {
   overflow: auto;
   color: var(--paper);
   background: var(--red);
+}
+
+.detail header .button {
+  border: 0;
 }
 
 .detail header .button:focus-visible {
