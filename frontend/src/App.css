@@ -1,0 +1,521 @@
+.landing {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  text-align: center;
+}
+
+.landing main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+}
+
+/* The title scales with the ring of doodles around it, and both shrink on short windows. */
+.landing-title {
+  position: relative;
+  width: min(100%, 860px, 92svh);
+  container-type: inline-size;
+}
+
+.landing-title img {
+  display: block;
+  width: 100%;
+}
+
+.landing-title h1 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 13cqw/1 var(--font-hand);
+}
+
+.landing-question {
+  margin-top: 16px;
+  font: 2.25rem/1.1 var(--font-hand);
+}
+
+.landing-text {
+  max-width: 72ch;
+  margin: 16px 0 32px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.landing a,
+.detail a {
+  color: inherit;
+  text-decoration-color: var(--yellow-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.landing footer {
+  padding: 16px 24px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.word-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto 1.2fr;
+  justify-items: center;
+  min-height: 100svh;
+  padding: 48px 24px;
+  background: var(--yellow);
+  text-align: center;
+}
+
+.word-card h1 {
+  grid-row: 3;
+  font: 2.5rem/1.2 var(--font-hand);
+}
+
+.word-card strong {
+  display: block;
+  font-size: 5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.word-card .block-button {
+  grid-row: 4;
+  align-self: start;
+  margin-top: 40px;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  line-height: 1.1;
+}
+
+.drawing-screen {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100svh;
+}
+
+.top-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 72px;
+  padding: 0 24px;
+  border-bottom: 6px solid #d9d9d9;
+  background: var(--yellow);
+}
+
+.top-bar h1 {
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+
+.clock {
+  padding: 4px 14px;
+  background: var(--paper);
+  font-size: 1.0625rem;
+}
+
+.tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+/* The left and bottom sides are slanted strips, so the face looks raised off the page. */
+.block-button {
+  --depth: 7px;
+  position: relative;
+  width: 190px;
+  height: 44px;
+  margin: 0 0 var(--depth) var(--depth);
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--face);
+  filter: drop-shadow(5px 6px 0 rgba(0, 0, 0, 0.16));
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+.block-button::before,
+.block-button::after {
+  content: "";
+  position: absolute;
+}
+
+.block-button::before {
+  top: 0;
+  right: 100%;
+  width: var(--depth);
+  height: 100%;
+  background: var(--side);
+  transform: skewY(-45deg);
+  transform-origin: right;
+}
+
+.block-button::after {
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--depth);
+  background: var(--base);
+  transform: skewX(-45deg);
+  transform-origin: top;
+}
+
+.block-button:hover {
+  background: var(--side);
+}
+
+/* Pressing slides the face down flat. Its invisible ::after still covers where the button was,
+   so releasing the mouse anywhere on it counts as a click. */
+.block-button:active:enabled {
+  transform: translate(calc(var(--depth) * -1), var(--depth));
+  filter: none;
+}
+
+.block-button:active:enabled::before {
+  display: none;
+}
+
+.block-button:active:enabled::after {
+  inset: calc(var(--depth) * -1);
+  width: auto;
+  height: auto;
+  background: transparent;
+  transform: none;
+}
+
+.block-button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 10px;
+}
+
+.block-button-yellow {
+  --face: var(--yellow);
+  --side: #ffe07a;
+  --base: var(--yellow-dark);
+}
+
+.block-button-green {
+  --face: #2f7d3b;
+  --side: #3f9250;
+  --base: #1d5727;
+  color: var(--paper);
+}
+
+.block-button-green:focus-visible {
+  outline-color: var(--ink);
+}
+
+.block-button-white {
+  --face: var(--paper);
+  --side: #f1ede2;
+  --base: #cfc8b8;
+}
+
+.tool-button {
+  --face: #d2ccbe;
+  --side: #e2ddd1;
+  --base: #b3ab9a;
+  width: 42px;
+  height: 36px;
+}
+
+.tool-button:focus-visible {
+  outline-offset: -4px;
+}
+
+.tool-button:disabled {
+  color: #857e70;
+  background: var(--face);
+  cursor: default;
+}
+
+.tool-button svg {
+  display: block;
+  width: 22px;
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.drawing-area,
+.canvas-frame {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.canvas-frame {
+  height: 100%;
+}
+
+.drawing-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvas-locked .drawing-canvas {
+  cursor: default;
+}
+
+/* Clicks pass through, so the space behind the bubbles can still be drawn on. */
+.speech-bubbles {
+  position: absolute;
+  right: 24px;
+  bottom: 28px;
+  left: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 24px;
+  pointer-events: none;
+}
+
+/* Each bubble grows outward from the middle, so new guesses don't push the other bubble. */
+.speech-bubble:first-child {
+  justify-self: end;
+}
+
+.speech-bubble:last-child {
+  justify-self: start;
+}
+
+/* An error is a single bubble. */
+.speech-bubble:only-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.speech-bubble {
+  position: relative;
+  padding: 10px 24px;
+  border-radius: 4px;
+  background: var(--bubble);
+  font-size: 1.0625rem;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 9px);
+  border: 9px solid transparent;
+  border-top: 16px solid var(--bubble);
+  border-bottom: 0;
+}
+
+.results {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: 24px;
+  background: var(--yellow);
+  text-align: center;
+}
+
+.results-quit {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+}
+
+.results h1 {
+  margin-bottom: 12px;
+  font: 4rem/1 var(--font-hand);
+}
+
+.results > p {
+  line-height: 1.6;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 220px);
+  gap: 24px 32px;
+  margin: 28px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.result-card {
+  width: 220px;
+  height: 200px;
+  font-size: 1rem;
+}
+
+.result-card .doodle {
+  display: block;
+  width: 116px;
+  margin: 0 auto 8px;
+}
+
+.result-card strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.result-card span span + span {
+  margin-left: 16px;
+}
+
+.doodle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.doodle-behind {
+  stroke: #c4c4c4;
+}
+
+html:has(.detail[open]) {
+  overflow: hidden;
+}
+
+.detail {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+  text-align: center;
+}
+
+.detail header {
+  position: relative;
+  padding: 32px 24px 72px;
+  background: var(--yellow);
+}
+
+.detail-back {
+  display: block;
+  width: 120px;
+}
+
+.detail h2 {
+  margin: 8px 0 12px;
+  font: 3rem/1.1 var(--font-hand);
+}
+
+.detail h2 strong {
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.detail header .doodle {
+  width: min(320px, 44svh);
+  margin-top: 24px;
+}
+
+.detail-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  fill: var(--paper);
+}
+
+.detail section {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.detail h3 {
+  margin: 0 0 12px;
+  font: 2.25rem/1.1 var(--font-hand);
+}
+
+.detail-matches {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.detail-matches ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-matches .doodle {
+  display: block;
+  width: 150px;
+  margin: 0 auto 8px;
+}
+
+.detail-matches strong,
+.detail-matches span {
+  display: block;
+}
+
+.detail-matches span {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+.detail-examples {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin: 32px 0 48px;
+}
+
+.detail-credit {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.quit-dialog {
+  padding: 24px;
+  border: 0;
+  color: var(--paper);
+  background: transparent;
+  text-align: center;
+}
+
+.quit-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.quit-dialog h2 {
+  margin: 0 0 32px;
+  font: 3rem/1.1 var(--font-hand);
+}
+
+.quit-dialog .block-button + .block-button {
+  margin-left: 32px;
+}
+
+.quit-dialog .block-button:focus-visible {
+  outline-color: var(--paper);
+}

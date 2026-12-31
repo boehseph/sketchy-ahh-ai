@@ -1,0 +1,33 @@
+:root {
+  font-family: "Roboto Mono", monospace;
+  --font-hand: "Covered By Your Grace", cursive;
+  --ink: #161616;
+  --paper: #ffffff;
+  --yellow: #ffd139;
+  --yellow-dark: #d9a900;
+  --muted: #595959;
+  --bubble: #f2f2f2;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+button,
+canvas {
+  -webkit-tap-highlight-color: transparent;
+}
