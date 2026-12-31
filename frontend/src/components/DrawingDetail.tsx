@@ -45,12 +45,12 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
         <button className="button detail-back" type="button" onClick={close}>Back</button>
         <h2 id="detail-title">Your word was <strong>{word}</strong></h2>
         <p>{describeOutcome(round)}</p>
-        {drawing && <div className="sheet"><Doodle path={drawing} /></div>}
+        {drawing && <Doodle path={drawing} />}
       </header>
 
       {predictions && (
         <section>
-          <h3>What they saw</h3>
+          <h3>What they guessed</h3>
           {(['cnn', 'mlp'] as const).map((model) => (
             <div className="detail-matches" key={model}>
               <h4 className="scribble">{model.toUpperCase()}</h4>
@@ -61,7 +61,6 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
                     <strong>{label}</strong>
                     <span>{MATCH_NAMES[index]}</span>
                     <span>{describeConfidence(confidence)}</span>
-                    <i className="confidence" style={{ width: `${confidence * 100}%` }} />
                   </li>
                 ))}
               </ol>
@@ -71,8 +70,8 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
       )}
 
       <section>
-        <h3>How everyone else draws {word}</h3>
-        <p>The models learned from drawings like these.</p>
+        <h3>Other people's drawings</h3>
+        <p>We trained the models on drawings like these.</p>
         <div className="detail-examples">
           {examples[word].map((path) => <Doodle key={path} path={path} />)}
         </div>

@@ -24,8 +24,8 @@ function Results({ rounds, onPlayAgain, onQuit }: ResultsProps) {
       </div>
       <header>
         <div>
-          <h1>Pencils down!</h1>
-          <p>Pick a drawing to see what the models saw.</p>
+          <h1>That's all {rounds.length}!</h1>
+          <p>Open a drawing to see what each model guessed.</p>
         </div>
         <ul className="grades">
           {MODELS.map((model) => (

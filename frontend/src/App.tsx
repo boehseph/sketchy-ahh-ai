@@ -38,7 +38,7 @@ function App() {
       if (request === latestRequestRef.current) dispatch({ type: 'guess', predictions: guesses })
     } catch (error) {
       if (request !== latestRequestRef.current) return
-      dispatch({ type: 'guessFailed', error: error instanceof Error ? error.message : 'Unable to classify the drawing.' })
+      dispatch({ type: 'guessFailed', error: error instanceof Error ? error.message : "Couldn't check that drawing." })
     }
   }, [])
 
@@ -86,12 +86,10 @@ function App() {
   if (screen === 'card') {
     return (
       <main key="card" className="word-card">
-        <div className="sheet">
-          <p>Drawing {rounds.length + 1} of {words.length}</p>
-          <h1>Draw <strong>{word}</strong></h1>
-          <p>You have {DRAWING_SECONDS} seconds.</p>
-          <button className="button button-primary" type="button" autoFocus onClick={startDrawing}>I'm ready</button>
-        </div>
+        <p>Drawing {rounds.length + 1} of {words.length}</p>
+        <h1>Draw <strong>{word}</strong></h1>
+        <p>You have {DRAWING_SECONDS} seconds.</p>
+        <button className="button button-primary" type="button" autoFocus onClick={startDrawing}>I'm ready</button>
       </main>
     )
   }
