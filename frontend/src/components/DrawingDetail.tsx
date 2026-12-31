@@ -14,13 +14,13 @@ function describeConfidence(confidence: number) {
 }
 
 function describeOutcome({ word, drawing, predictions }: Round) {
-  if (!drawing) return "You didn't draw anything this time."
-  if (!predictions) return "You drew this, but the models didn't get to guess."
+  if (!drawing) return 'You left this one blank.'
+  if (!predictions) return "The models didn't get to guess."
   const cnn = isCorrect(predictions.cnn, word)
   const mlp = isCorrect(predictions.mlp, word)
-  if (cnn && mlp) return 'You drew this, and both models recognized it.'
-  if (cnn || mlp) return `You drew this, and only the ${cnn ? 'CNN' : 'MLP'} recognized it.`
-  return "You drew this, and the models didn't recognize it."
+  if (cnn && mlp) return 'Both models got it.'
+  if (cnn || mlp) return `Only the ${cnn ? 'CNN' : 'MLP'} got it.`
+  return 'Neither model got it.'
 }
 
 function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }) {
@@ -42,18 +42,15 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
   return (
     <dialog ref={dialogRef} className="detail" tabIndex={-1} aria-labelledby="detail-title" onCancel={close} onClose={onClose}>
       <header>
-        <button className="block-button block-button-white detail-back" type="button" onClick={close}>Back</button>
-        <h2 id="detail-title">You were asked to draw <strong>{word}</strong></h2>
+        <button className="button detail-back" type="button" onClick={close}>Back</button>
+        <h2 id="detail-title">Your word was <strong>{word}</strong></h2>
         <p>{describeOutcome(round)}</p>
         {drawing && <Doodle path={drawing} />}
-        <svg className="detail-wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 40V18C70 2 120 6 190 20S330 34 400 17 530 3 610 19 740 36 820 18 960 4 1030 20 1150 30 1200 14V40Z" />
-        </svg>
       </header>
 
       {predictions && (
         <section>
-          <h3>They thought your drawing looked most like these</h3>
+          <h3>What they guessed</h3>
           {(['cnn', 'mlp'] as const).map((model) => (
             <div className="detail-matches" key={model}>
               <h4 className="scribble">{model.toUpperCase()}</h4>
@@ -73,8 +70,8 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
       )}
 
       <section>
-        <h3>How other people draw {word}</h3>
-        <p>The models learned from drawings like these.</p>
+        <h3>Other people's drawings</h3>
+        <p>We trained the models on drawings like these.</p>
         <div className="detail-examples">
           {examples[word].map((path) => <Doodle key={path} path={path} />)}
         </div>

@@ -38,7 +38,7 @@ function App() {
       if (request === latestRequestRef.current) dispatch({ type: 'guess', predictions: guesses })
     } catch (error) {
       if (request !== latestRequestRef.current) return
-      dispatch({ type: 'guessFailed', error: error instanceof Error ? error.message : 'Unable to classify the drawing.' })
+      dispatch({ type: 'guessFailed', error: error instanceof Error ? error.message : "Couldn't check that drawing." })
     }
   }, [])
 
@@ -49,7 +49,7 @@ function App() {
 
   useEffect(() => {
     if (screen !== 'drawing' || quitting) return
-    // The first second starts once the yellow page is out of the way.
+    // The first second starts once the red page is out of the way.
     const wait = secondsLeft === DRAWING_SECONDS ? 1000 + SLIDE_MS : 1000
     const timer = window.setTimeout(() => dispatch({ type: 'tick' }), wait)
     return () => window.clearTimeout(timer)
@@ -86,9 +86,10 @@ function App() {
   if (screen === 'card') {
     return (
       <main key="card" className="word-card">
-        <p>Drawing {rounds.length + 1}/{words.length}</p>
-        <h1>Draw <strong>{word}</strong> in under {DRAWING_SECONDS} seconds</h1>
-        <button className="block-button block-button-green" type="button" autoFocus onClick={startDrawing}>Got It!</button>
+        <p>Drawing {rounds.length + 1} of {words.length}</p>
+        <h1>Draw <strong>{word}</strong></h1>
+        <p>You have {DRAWING_SECONDS} seconds.</p>
+        <button className="button button-primary" type="button" autoFocus onClick={startDrawing}>I'm ready</button>
       </main>
     )
   }
@@ -103,7 +104,7 @@ function App() {
   return (
     <main key="drawing" className="drawing-screen">
       <header className="top-bar">
-        <h1>Draw: {word}</h1>
+        <h1>Draw <strong>{word}</strong></h1>
         <div className="clock" role="timer" aria-label={secondsLeft + ' seconds remaining'}>
           00:{secondsLeft.toString().padStart(2, '0')}
         </div>
@@ -120,13 +121,14 @@ function App() {
             <path d="M4 4 20 20M20 4 4 20" />
           </ToolButton>
         </div>
+        <div className="time-left" style={{ transform: `scaleX(${secondsLeft / DRAWING_SECONDS})` }} />
       </header>
 
       <div className="drawing-area">
         <DrawingCanvas ref={drawingCanvasRef} enabled={canDraw} onStrokeEnd={guessDrawing} />
 
-        <div className="speech-bubbles" aria-live="polite">
-          {error ? <p className="speech-bubble">{error}</p> : (
+        <div className="guesses" aria-live="polite">
+          {error ? <p className="guess">{error}</p> : (
             <>
               <ModelGuess name="CNN" guesses={predictions?.cnn} word={word} roundOver={screen === 'roundOver'} />
               <ModelGuess name="MLP" guesses={predictions?.mlp} word={word} roundOver={screen === 'roundOver'} />

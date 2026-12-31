@@ -1,7 +1,7 @@
 export const DRAWING_SECONDS = 20
 export const ROUND_COUNT = 6
 export const ROUND_OVER_MS = 2000
-/** How long the yellow pages take to slide in or out. */
+/** How long the pages take to slide in or out. */
 export const SLIDE_MS = 600
 
 /** How sure a model must be to end a round before time runs out. */
