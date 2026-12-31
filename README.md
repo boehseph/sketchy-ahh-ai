@@ -6,7 +6,7 @@ Made by Boeh Remtulla, Anushka Tankala and Aaryan Biradar. It began as our final
 
 Both models were trained in PyTorch on 67 categories and run in the browser, so there is no server and drawings never leave your device.
 
-## Run the website
+## Run the website locally
 
 You need [Node.js](https://nodejs.org) 24 or newer.
 
