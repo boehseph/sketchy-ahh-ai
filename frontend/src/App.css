@@ -385,30 +385,23 @@ a {
 .results .results-grid {
   display: grid;
   grid-template-columns: repeat(3, 220px);
-  margin: 48px 0 40px;
-  padding: 0 0 2px 2px;
+  gap: 16px 28px;
+  margin: 36px 0 28px;
 }
 
-/* The cards share their borders, like boxes ruled on one page. */
 .result-card {
-  position: relative;
-  width: calc(100% + 2px);
-  margin: 0 0 -2px -2px;
-  padding: 16px 12px;
-  border: 2px solid var(--ink);
+  width: 100%;
+  padding: 12px;
+  border: 0;
   border-radius: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: none;
   cursor: pointer;
   font: inherit;
 }
 
 .result-card:hover {
   background: var(--pink);
-}
-
-.result-card:focus-visible {
-  z-index: 1;
 }
 
 .result-card .doodle {
