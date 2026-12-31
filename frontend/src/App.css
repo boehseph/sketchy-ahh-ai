@@ -376,6 +376,8 @@ h1 {
 }
 
 .doodle {
+  /* Without a width, Safari and iPhone browsers let doodles overflow their column. */
+  width: 100%;
   fill: none;
   stroke: var(--ink);
   stroke-width: 6;
@@ -400,6 +402,7 @@ html:has(.detail[open]) {
   border: 0;
   color: var(--ink);
   background: var(--paper);
+  outline: 0;
   text-align: center;
 }
 

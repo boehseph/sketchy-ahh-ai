@@ -11,8 +11,8 @@ function Landing({ onStart }: { onStart: () => void }) {
         </div>
         <p className="landing-question">Can two neural networks recognize your doodles?</p>
         <p className="landing-text">
-          Draw {ROUND_COUNT} things in under {DRAWING_SECONDS} seconds each. A CNN and an MLP, trained
-          on <a href="https://github.com/googlecreativelab/quickdraw-dataset">5 million real doodles</a>, race
+          Draw {ROUND_COUNT} things in under {DRAWING_SECONDS} seconds each. A CNN and an MLP, trained and tested
+          on <a href="https://github.com/googlecreativelab/quickdraw-dataset">6.7 million real doodles</a>, race
           to guess what you're drawing.
         </p>
         <button className="block-button block-button-yellow" type="button" onClick={onStart}>Let's Draw!</button>

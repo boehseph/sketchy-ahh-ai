@@ -29,6 +29,8 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
 
   useEffect(() => {
     if (!dialogRef.current?.open) dialogRef.current?.showModal()
+    // showModal() focuses the Back button, which draws a focus outline around it on phones.
+    dialogRef.current?.focus()
   }, [])
 
   // The browser's close event can arrive late, so don't wait for it. Closing first returns focus to the card.
@@ -38,7 +40,7 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
   }
 
   return (
-    <dialog ref={dialogRef} className="detail" aria-labelledby="detail-title" onCancel={close} onClose={onClose}>
+    <dialog ref={dialogRef} className="detail" tabIndex={-1} aria-labelledby="detail-title" onCancel={close} onClose={onClose}>
       <header>
         <button className="block-button block-button-white detail-back" type="button" onClick={close}>Back</button>
         <h2 id="detail-title">You were asked to draw <strong>{word}</strong></h2>
