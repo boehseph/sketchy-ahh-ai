@@ -21,10 +21,10 @@ function QuitDialog({ onCancel, onQuit }: QuitDialogProps) {
   }
 
   return (
-    <dialog ref={dialogRef} className="quit-dialog" tabIndex={-1} aria-labelledby="quit-title" onClose={onCancel}>
-      <h2 id="quit-title">Are you sure you want to quit?</h2>
-      <button className="block-button block-button-yellow" type="button" onClick={cancel}>Cancel</button>
-      <button className="block-button block-button-yellow" type="button" onClick={onQuit}>Quit</button>
+    <dialog ref={dialogRef} className="quit-dialog sheet" tabIndex={-1} aria-labelledby="quit-title" onClose={onCancel}>
+      <h2 id="quit-title">Quit this game?</h2>
+      <button className="button" type="button" onClick={cancel}>Keep drawing</button>
+      <button className="button button-primary" type="button" onClick={onQuit}>Quit</button>
     </dialog>
   )
 }

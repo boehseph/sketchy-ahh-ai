@@ -1,15 +1,21 @@
 :root {
-  font-family: "Roboto Mono", monospace;
-  --font-hand: "Covered By Your Grace", cursive;
-  --ink: #161616;
+  font-family: "Shantell Sans", sans-serif;
+  --font-sketch: "Cabin Sketch", cursive;
+  --ink: #1d1415;
   --paper: #ffffff;
-  --yellow: #ffd139;
-  --yellow-dark: #d9a900;
-  --muted: #595959;
-  --bubble: #f2f2f2;
+  --red: #d3202e;
+  --red-dark: #a81622;
+  --pink: #ffc9cd;
+  --rule: #f8e1e3;
+  --muted: #6b5558;
+  --shadow: 0 1px 2px rgb(80 10 16 / 0.18), 0 10px 22px rgb(80 10 16 / 0.12);
+  --graph:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--paper);
   color: var(--ink);
   background: var(--paper);
-  font-synthesis: none;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -25,6 +31,11 @@ body,
   min-width: 320px;
   min-height: 100%;
   margin: 0;
+}
+
+/* Pages slide in from the right, which must not make the window scroll sideways. */
+#root {
+  overflow-x: clip;
 }
 
 button,
