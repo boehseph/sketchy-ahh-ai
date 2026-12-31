@@ -503,6 +503,7 @@ html:has(.detail[open]) {
   border: 0;
   color: var(--paper);
   background: transparent;
+  outline: 0;
   text-align: center;
 }
 
@@ -631,5 +632,17 @@ html:has(.detail[open]) {
 
   .tools {
     gap: 6px;
+  }
+}
+
+/* Below this width, the quit buttons no longer fit side by side. */
+@media (max-width: 520px) {
+  .quit-dialog .block-button {
+    display: block;
+    margin-inline: auto;
+  }
+
+  .quit-dialog .block-button + .block-button {
+    margin: 28px auto 0;
   }
 }
