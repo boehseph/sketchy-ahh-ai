@@ -54,7 +54,7 @@ function DrawingDetail({ round, onClose }: { round: Round; onClose: () => void }
           <h3>They thought your drawing looked most like these</h3>
           {(['cnn', 'mlp'] as const).map((model) => (
             <div className="detail-matches" key={model}>
-              <h4>{model.toUpperCase()}</h4>
+              <h4 className="scribble">{model.toUpperCase()}</h4>
               <ol>
                 {predictions[model].map(({ label, confidence }, index) => (
                   <li key={label}>
