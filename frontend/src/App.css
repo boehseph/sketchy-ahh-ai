@@ -607,3 +607,26 @@ html:has(.detail[open]) {
     gap: 24px;
   }
 }
+
+/* Below this width, the title, clock and three buttons no longer fit with the clock centered. */
+@media (max-width: 500px) {
+  .top-bar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  .top-bar h1 {
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .clock {
+    padding: 4px 6px;
+    font-size: 1rem;
+  }
+
+  .tools {
+    gap: 6px;
+  }
+}
